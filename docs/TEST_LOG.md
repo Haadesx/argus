@@ -52,3 +52,8 @@ its data directory. Fix: makedirs parent in Store.__init__. Suite re-run: 7 pass
   numeric/non-numeric comparison returned the wrong side ("10" vs "abc" ->
   "10" expected lexicographic "abc"). Fixed to documented semantics: numeric
   max when both numeric, else lexicographic max. Suite re-run: 7 passed.
+- Re-verification after pyproject.toml (canonical `python3 -m pytest`,
+  testpaths=tests): hermes-verify tempfile script rc=0 — suite 7/7, hermetic
+  checks OK, smoke script end-to-end on live state.db rc=0 (2,000 rows all
+  duplicate against the prior 20k ingest → script-level idempotency).
+  Ad-hoc verification, not a suite-green-only claim.
