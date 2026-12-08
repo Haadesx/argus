@@ -40,3 +40,15 @@ its data directory. Fix: makedirs parent in Store.__init__. Suite re-run: 7 pass
 ### Not yet tested (open)
 - sessions/ledger/cron/verification/spawn sources; restart-after-kill recovery;
   100k synthetic scale; adversarial content quarantine; detector FP/FN harnesses.
+
+## Ad-hoc verification (2026-12-08, after refactor; NOT a suite-green claim)
+- Script: tempfile path under $TMPDIR, prefix hermes-verify- (created, run,
+  removed). Covered: Store nested-dir creation; idempotent re-ingest;
+  watermark partial-resume (limit=2 -> watermark "2", full run -> 2 dup/2 ins);
+  quality flags (tool_calls parse error, bad timestamp, token parse error,
+  inferred token role); timeline ordering unknowns-last; empty-list tool_calls;
+  streaming limit/after_id; _max_native edge cases. rc=0.
+- It caught a real defect in the refactored watermark helper: mixed
+  numeric/non-numeric comparison returned the wrong side ("10" vs "abc" ->
+  "10" expected lexicographic "abc"). Fixed to documented semantics: numeric
+  max when both numeric, else lexicographic max. Suite re-run: 7 passed.

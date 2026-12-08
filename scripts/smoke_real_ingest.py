@@ -4,6 +4,7 @@ import os
 import resource
 import sys
 import time
+import json
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -42,10 +43,9 @@ def main():
           f"last={tl[-1].kind}@{tl[-1].ts}")
     q = store.con.execute(
         "SELECT quality_json FROM events LIMIT 20000").fetchall()
-    import json as _j
     flags = {}
     for (qj,) in q:
-        for k, v in (_j.loads(qj or "{}")).items():
+        for k, v in (json.loads(qj or "{}")).items():
             flags[f"{k}={v}"] = flags.get(f"{k}={v}", 0) + 1
     print("quality flag distribution (sample<=20k):", flags)
 

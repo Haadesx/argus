@@ -3,7 +3,16 @@ persist watermark for resume-after-kill."""
 import datetime
 import uuid
 
-from .store import EVENT_COLS  # noqa: F401 (schema reference)
+
+def _max_native(a, b):
+    """Watermark: numeric max when both numeric, else lexicographic max."""
+    if a is None:
+        return b
+    if b is None:
+        return a
+    if a.isdigit() and b.isdigit():
+        return max(a, b, key=int)
+    return max(a, b)
 
 
 class IngestEngine:
@@ -22,11 +31,7 @@ class IngestEngine:
                 res = self.store.upsert_event(ev)
                 inserted += res == "inserted"
                 duplicate += res == "duplicate"
-                nid = ev.native_id
-                if watermark is None or (nid.isdigit() and (watermark.isdigit()
-                                                           and int(nid) > int(watermark)
-                                                           or not watermark.isdigit())):
-                    watermark = nid
+                watermark = _max_native(watermark, ev.native_id)
         except Exception as ex:
             status = f"error: {ex}"
         finished = datetime.datetime.now(datetime.timezone.utc).isoformat()
