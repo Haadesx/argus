@@ -10,8 +10,9 @@ system access read-only; no production config changes)
 
 ## Phase status
 - P0 discovery:            DONE (2026-12-08) — docs/DISCOVERY.md, measured counts
-- P0 acceptance contract:  DONE v1 — docs/ACCEPTANCE_CONTRACT_v1.md (frozen; changes require justification log)
-- P0 architecture:         DONE v1 — docs/ARCHITECTURE.md
+- P0 acceptance contract:  DONE v1 — docs/ACCEPTANCE_CONTRACT_v1.md (frozen);
+                           AMENDMENT v1.1 added post-M1 (A11/A12 + clarifications)
+- P0 architecture:         DONE v1 — docs/ARCHITECTURE.md (reviewer-approved M1)
 - P1 ingestion+store:      IN PROGRESS — first TDD cycle landed (tests + normalizer + SQLite store); real-data smoke pending
 - P1 remaining sources:    OPEN — sessions adapter (model attribution), ledger, cron, verification_db, request_dumps, spawn_trees, hindsight
 - P2 failure intelligence: OPEN — taxonomy v1 drafted in contract; detectors + labeled-case validation OPEN
@@ -20,11 +21,10 @@ system access read-only; no production config changes)
 - P3 interface:            OPEN — real-data-driven, labeled synthetic where used
 - P3 recommendations:      OPEN — evidence + confidence + limitations per recommendation
 - Adversarial/scale:       OPEN — 100k+ synthetic events + full state.db ingestion; restart recovery; fault injection
-- Consultations:           milestone-1 FIRED 2026-12-08 18:53 EST into reviewer
-                           thread 6b1896b6 (sent, receipt proof
-                           1796774003-61401; ACK token ARGUS-M1-20261208);
-                           capture job proc_5c2878c10058 running detached,
-                           notify_on_complete; findings -> docs/CONSULTATIONS.md
+- Consultations:           M1 CAPTURED 2026-12-08 18:58 EST (ACK verified);
+                           ruling = APPROVED WITH REQUIRED CONTRACT HARDENING;
+                           findings in docs/CONSULTATIONS.md; amendment v1.1
+                           adopted. M2 packet due at next meaningful milestone.
 - Final report:            OPEN
 
 ## Done this cycle (2026-12-08)
@@ -42,6 +42,9 @@ system access read-only; no production config changes)
 - messages.timestamp is epoch-float string; some rows may carry non-numeric or mixed
   tz — normalizer must keep unknown explicit (tested).
 - state.db is 3.5 GB with WAL; ingestion must stream (rowid cursor), never load-all.
+  MEASURED lifecycle: ids AUTOINCREMENT (stable, non-reused; 476,229 rows vs max
+  485,086; 573 gaps) but source NOT append-only (147 UPDATE / 34 DELETE sites) →
+  reconciliation pass + chunked read transactions required (amendment v1.1 D3).
 - Cost columns mostly cost_status=unknown on local rig models — cost metrics need
   explicit "insufficient cost data" representation, not zeros presented as facts.
 - Delegation tree sources are split across 5 stores (parent_session_id,
