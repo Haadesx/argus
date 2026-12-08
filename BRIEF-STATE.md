@@ -20,7 +20,11 @@ system access read-only; no production config changes)
 - P3 interface:            OPEN — real-data-driven, labeled synthetic where used
 - P3 recommendations:      OPEN — evidence + confidence + limitations per recommendation
 - Adversarial/scale:       OPEN — 100k+ synthetic events + full state.db ingestion; restart recovery; fault injection
-- Consultations:           milestone-1 packet FIRED 2026-12-08 (see docs/CONSULTATIONS.md); further per mission §13
+- Consultations:           milestone-1 FIRED 2026-12-08 18:53 EST into reviewer
+                           thread 6b1896b6 (sent, receipt proof
+                           1796774003-61401; ACK token ARGUS-M1-20261208);
+                           capture job proc_5c2878c10058 running detached,
+                           notify_on_complete; findings -> docs/CONSULTATIONS.md
 - Final report:            OPEN
 
 ## Done this cycle (2026-12-08)
