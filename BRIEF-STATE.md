@@ -33,8 +33,10 @@ system access read-only; no production config changes)
 2. Workspace + git repo created; mission copied verbatim; contract v1 frozen.
 3. TDD cycle 1 (RED→GREEN evidence in docs/TEST_LOG.md): canonical Event model,
    HermesState messages adapter, SQLite store with idempotent upserts, timeline query.
-4. Literature/platform survey delegated (attribution: deepseek-v4.1-flash subagent)
-   → research/platform_survey.md (pending child completion).
+4. Literature/platform survey: DONE in-session 2026-12-08 →
+   research/platform_survey.md (delegated deepseek-v4.1-flash child failed
+   HTTP 401 on the opencode-zen delegation route; redone by Qwen4 35B;
+   delegation-route fix is a config decision awaiting operator).
 
 ## Known defects / open questions
 - messages.timestamp is epoch-float string; some rows may carry non-numeric or mixed
