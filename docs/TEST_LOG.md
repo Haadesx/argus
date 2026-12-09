@@ -57,3 +57,8 @@ its data directory. Fix: makedirs parent in Store.__init__. Suite re-run: 7 pass
   checks OK, smoke script end-to-end on live state.db rc=0 (2,000 rows all
   duplicate against the prior 20k ingest → script-level idempotency).
   Ad-hoc verification, not a suite-green-only claim.
+
+- 2026-12-08 20:4x: test_report.py added at commit time (retrofit regression for the
+  UI slice; [Coding] note exempts creative-UI tests until commit). RED not observed:
+  module predated its test. Direct runs: pytest 8/8 rc=0; argus/report.py rc=0
+  (20000 events / 578 sessions / 12 timelines regenerated from live store).
