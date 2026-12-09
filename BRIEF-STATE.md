@@ -18,7 +18,10 @@ system access read-only; no production config changes)
 - P2 failure intelligence: OPEN — taxonomy v1 drafted in contract; detectors + labeled-case validation OPEN
 - P2 performance analytics: OPEN
 - P2 evaluation framework: OPEN — >=3 scenarios + holdout
-- P3 interface:            OPEN — real-data-driven, labeled synthetic where used
+- P3 interface:            FIRST SLICE LIVE 2026-12-08 20:46 — argus/report.py
+                           emits site/index.html over the real store (20k events,
+                           578 sessions, 12 timelines; labeled REAL DATA, no
+                           synthetic); opened in desktop preview. Full §9 coverage OPEN
 - P3 recommendations:      OPEN — evidence + confidence + limitations per recommendation
 - Adversarial/scale:       OPEN — 100k+ synthetic events + full state.db ingestion; restart recovery; fault injection
 - Consultations:           M1 CAPTURED 2026-12-08 18:58 EST (ACK verified);
