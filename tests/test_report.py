@@ -17,6 +17,9 @@ def test_report_renders_real_store_contents(tmp_path):
                 "'1000.0',NULL,'stop')")
     con.execute("INSERT INTO messages VALUES (2,'sx','assistant','hi',NULL,NULL,"
                 "'1001.0',NULL,'stop')")
+    con.execute("INSERT INTO messages VALUES (3,'sx','user','paste: "
+                "hf_abcdefghijklmnopqrstuvwxyz0123456789 ok',NULL,NULL,"
+                "'1002.0',NULL,'stop')")
     con.commit()
     con.close()
 
@@ -29,6 +32,9 @@ def test_report_renders_real_store_contents(tmp_path):
     report.main()
 
     html = (tmp_path / "out" / "index.html").read_text()
-    assert '"events": 2' in html          # real count, not hardcoded
+    assert '"events": 3' in html          # real count, not hardcoded
     assert "sx" in html                   # real session id in timeline data
     assert "REAL DATA" in html            # provenance label present
+    # secret redaction: the pasted HF token must not reach the interface
+    assert "hf_abcdefghijklmnopqrstuvwxyz0123456789" not in html
+    assert "[hf_token]" in html
