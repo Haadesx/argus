@@ -31,6 +31,12 @@ system access read-only; no production config changes)
 - Final report:            OPEN
 
 ## Done this cycle (2026-12-08)
+0. PUBLISHED 2026-12-09 01:49 UTC: GitHub repo Haadesx/argus (PUBLIC), pushed
+   (commit 0efc9df lineage); GitHub Pages live at https://haadesx.github.io/argus/
+   (HTTP 200, REAL-DATA label verified on the live page). Push-protection caught a
+   Hugging Face token inside a conversation excerpt in docs/index.html → fixed with
+   generation-time redaction in argus/report.py (TDD: RED assertion failed, then
+   8/8 GREEN); pushed artifact verified 0 raw tokens; pages artifact verified.
 1. Environment discovery (read-only): state.db schema+counts, sessions/ dir, ledger,
    cron store, verification_evidence.db, spawn ledger/trees, token_budget, guardian.
 2. Workspace + git repo created; mission copied verbatim; contract v1 frozen.
