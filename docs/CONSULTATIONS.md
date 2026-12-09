@@ -50,7 +50,9 @@ an incomplete dashboard. Required hardening, adopted as amendment v1.1
   discovery (root cause = provider/base_url key mismatch: AI-rig key sent to zen
   endpoint), aligned with the operator's 2026-11-27 directive keeping workers on
   OpenCode Go Plus. Verified: config read-back + zen route HTTP 200 with minted
-  key_cmd token and x-opencode-session header; end-to-end child probe dispatched.
+  key_cmd token and x-opencode-session header; end-to-end child probe
+  deleg_f7e913a1 COMPLETED 2026-12-08 19:00 EST: "DELEGATION OK", 12.54 s,
+  1 API call — delegation path verified through the real child route.
 
 ## Independent decisions preserved (pre-consultation, commit a911e68)
 - D1–D7 architecture decisions; contract v1 freeze; TDD cycle 1; survey authorship.
